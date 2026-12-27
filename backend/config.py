@@ -75,7 +75,7 @@ CLAUDE_FAST_MODEL = "claude-haiku-4-5"        # fast, used for per-stop narratio
 CARTESIA_API_KEY = os.getenv("CARTESIA_API_KEY", "").strip()
 # Optional default voice id (UUID). If blank, voices.py picks one from /voices.
 CARTESIA_VOICE_ID = os.getenv("CARTESIA_VOICE_ID", "").strip()
-CARTESIA_MODEL = os.getenv("CARTESIA_MODEL", "").strip() or "sonic-2"  # multilingual TTS
+CARTESIA_MODEL = os.getenv("CARTESIA_MODEL", "").strip() or "sonic-3.6"  # multilingual TTS (sonic-2 was shut down in Oct 2026)
 CARTESIA_STT_MODEL = "ink-whisper"
 CARTESIA_VERSION = "2026-03-01"  # required Cartesia-Version header
 

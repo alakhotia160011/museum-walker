@@ -7,6 +7,7 @@ from flask import Flask, jsonify, request, send_file
 from flask_cors import CORS
 
 import curator
+import hampi
 import met_client
 import narrator
 import stt
@@ -17,6 +18,7 @@ from themes import theme_list
 
 app = Flask(__name__)
 CORS(app)
+app.register_blueprint(hampi.bp)  # the outdoor Hampi walk: /api/hampi/*
 
 # Onboarding language labels -> ISO codes Cartesia accepts (TTS + STT).
 LANG_CODE = {

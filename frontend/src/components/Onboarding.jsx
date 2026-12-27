@@ -63,6 +63,7 @@ export default function Compose({ themes, onCompose, error }) {
               Met Collection API
             </a>.
           </p>
+          <p className="colophon">In India? Try the <a href="/hampi">Hampi audio walk</a>.</p>
         </header>
 
         <p className="lede serif">Compose your visit.</p>

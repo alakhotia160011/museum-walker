@@ -54,6 +54,17 @@ interactive Q&A layered on the player.
   is English-only; other languages use the default voice. **STT** ([`stt.py`](backend/stt.py))
   - "Ask the docent" records the mic and transcribes via Cartesia Ink-Whisper (`POST /stt`).
 
+## The Hampi walk (`/hampi`)
+
+A second, outdoor tour: 13 stops at Hampi, Karnataka. The stories are researched, split into chapters (history, myth, inscriptions, facts) and fixed in
+[`backend/data/hampi.json`](backend/data/hampi.json), which both the page and the voice read, so
+edit that one file to change the tour. [`hampi.py`](backend/hampi.py) serves
+`GET /api/hampi/audio/<stop>/<chapter>` (Cartesia, cached by the CDN) and `POST /api/hampi/ask` (Claude Q&A).
+The page can find the closest stop by GPS and save all the audio for bad signal. If Cartesia
+fails, it plays the recordings in `frontend/public/hampi-audio/` (made with the open source Kokoro
+voice), then the phone's own voice. Re-record those files if you edit the text. The guide is Cartesia's Esha. Set
+`HAMPI_VOICE_ID` to change it.
+
 ## Optimizing for location
 
 The selection step decides *what* you see (relevance); the optimizer decides the *order*
