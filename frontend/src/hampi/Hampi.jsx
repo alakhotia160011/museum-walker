@@ -8,7 +8,7 @@ const photos = import.meta.glob("./photos/*.jpg", { eager: true, query: "?url", 
 const photo = (id) => photos[`./photos/${id}.jpg`];
 const commons = (s) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(s.file)}`;
 
-const { intro, stops, sources } = tour;
+const { intro, feature, stops, sources } = tour; // feature = the Ramayana section, halfway through
 const AREAS = [...new Set(stops.map((s) => s.area))];
 const WORDS_PER_MINUTE = 145; // a calm speaking pace
 const words = (text) => text.split(/\s+/).length;
@@ -16,7 +16,7 @@ const length = (text) => {
   const sec = Math.round((words(text) / WORDS_PER_MINUTE) * 6) * 10;
   return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
 };
-const pages = [intro, ...stops];
+const pages = [intro, ...stops, feature];
 // Each chapter is one audio clip, with an id like "vittala/myth".
 const clipsOf = Object.fromEntries(pages.map((s) => [s.id, s.chapters.map((c) => ({ ...c, id: `${s.id}/${c.id}` }))]));
 const allClips = pages.flatMap((s) => clipsOf[s.id]);
@@ -102,8 +102,15 @@ function Home({ voice, onOpen, saving, savedCount, onSave }) {
         </button>
       )}
 
-      {AREAS.map((area) => (
+      {AREAS.map((area, n) => (
         <section className="section" key={area}>
+          {n === 1 && ( // the midway section, between the temples and the palaces
+            <button className="h-near h-feature" onClick={() => onOpen(feature)}>
+              <span className="eyebrow">Halfway stop</span>
+              <span className="serif">{feature.title}</span>
+              <span>Rama, Hanuman and the monkey kingdom, in {feature.chapters.length} short stories, {length(textOf(feature))} min →</span>
+            </button>
+          )}
           <div className="section-head"><h2 className="label">{area}</h2></div>
           <ul className="itinerary h-list">
             {stops.filter((s) => s.area === area).map((s) => (
@@ -239,7 +246,7 @@ function Ask({ stop, voice }) {
 
 function StopPage({ stop, voice, onOpen, onBack }) {
   const i = stops.indexOf(stop);
-  const prev = stops[i - 1], next = stops[i + 1];
+  const prev = stops[i - 1], next = stop === feature ? stops.find((s) => s.id === "hazara-rama") : stops[i + 1];
   const clips = clipsOf[stop.id];
   const now = clips.findIndex((c) => c.id === voice.state.key); // the chapter being played, or -1
   const current = clips[Math.max(0, now)];
@@ -287,6 +294,18 @@ function StopPage({ stop, voice, onOpen, onBack }) {
         <section className="h-box h-legend">
           <h2 className="eyebrow">Look for</h2>
           <ul>{stop.look.map((l) => <li key={l}>{l}</li>)}</ul>
+        </section>
+      )}
+
+      {stop.places && (
+        <section className="h-box">
+          <h2 className="eyebrow">Find these places</h2>
+          <div className="h-tools">
+            {stop.places.map((p) => (
+              <a key={p} className="chip" target="_blank" rel="noreferrer"
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p} Hampi Karnataka`)}`}>{p}</a>
+            ))}
+          </div>
         </section>
       )}
 

@@ -17,7 +17,7 @@ from config import CLAUDE_MODEL, DATA_DIR, HAS_CLAUDE
 bp = Blueprint("hampi", __name__, url_prefix="/api/hampi")
 
 TOUR = json.loads((DATA_DIR / "hampi.json").read_text(encoding="utf-8"))
-STOPS = {s["id"]: s for s in [TOUR["intro"], *TOUR["stops"]]}
+STOPS = {s["id"]: s for s in [TOUR["intro"], TOUR["feature"], *TOUR["stops"]]}
 
 MAX_QUESTION_CHARS = 500
 ESHA = "72656902-fb4b-4c31-af52-c3b68e2cae26"  # Cartesia "Esha - Calm Guide"

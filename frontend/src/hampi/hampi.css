@@ -59,3 +59,7 @@
 .h-chapter-head .where { font-size: 14px; color: var(--ink-3); }
 .h-chapter.on h2 { color: var(--accent); }
 .h-near .serif { overflow-wrap: anywhere; }
+
+.h-feature { margin: 0 0 40px; background: var(--ink); color: var(--paper); font: inherit; }
+.h-feature .eyebrow { color: var(--paper); }
+.h-feature .serif { font-size: 24px; }
